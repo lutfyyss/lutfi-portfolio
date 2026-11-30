@@ -1,69 +1,123 @@
-import Image from "next/image";
-
 export default function Home() {
+  const projects = [
+    {
+      title: "KidSentinel: IoT-Based School Bullying Detection System",
+      tag: "Final Year Project",
+      desc: "An IoT system that helps schools detect and respond to bullying incidents. An ESP32 device with a microphone, GPS module, SD card storage and an emergency button sends alerts to teachers and parents through an Android app. User acceptance testing (N=12) gave a mean score of 4.60/5.00.",
+      tools: ["ESP32", "Firebase", "Kotlin", "Jetpack Compose"],
+    },
+    {
+      title: "E-Resource Access Dashboard",
+      tag: "Power BI",
+      desc: "Built dashboards analysing e-resource access and award data for a university library. Cleaned and structured the data, then designed visuals that let staff compare usage by resource and spot trends quickly.",
+      tools: ["Power BI", "Excel", "SQL"],
+    },
+  ];
+
+  const skills = {
+    "Data and BI": ["Power BI", "Tableau", "SQL", "Excel"],
+    Development: ["Kotlin", "Firebase", "ESP32 / Arduino"],
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="mx-auto max-w-3xl px-6 py-16">
+        {/* Hero */}
+        <section className="mb-16">
+          <p className="text-sm text-sky-400">Portfolio</p>
+          <h1 className="mt-2 text-4xl font-bold">Lutfi</h1>
+          <p className="mt-4 text-slate-300 leading-relaxed">
+            Final-year Information Technology student at Universiti Kebangsaan
+            Malaysia (UKM), Faculty of Information Science and Technology
+            (FTSM). I'm interested in data science and turning raw data into
+            clear dashboards and insights. I work with Power BI, SQL, Excel and
+            Tableau, and I also build IoT and mobile applications.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="https://github.com/lutfyyss"
+              className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/lutfihadii/"
+              className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:border-sky-400"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="/resume.pdf"
+              className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:border-sky-400"
+            >
+              Resume
+            </a>
+          </div>
+        </section>
+
+        {/* Projects */}
+        <section className="mb-16">
+          <h2 className="mb-6 text-2xl font-semibold">Projects</h2>
+          <div className="space-y-6">
+            {projects.map((p) => (
+              <article
+                key={p.title}
+                className="rounded-xl border border-slate-800 bg-slate-900 p-6"
+              >
+                <span className="text-xs text-sky-400">{p.tag}</span>
+                <h3 className="mt-1 text-lg font-semibold">{p.title}</h3>
+                <p className="mt-3 text-slate-300 leading-relaxed">{p.desc}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {p.tools.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Skills */}
+        <section className="mb-16">
+          <h2 className="mb-6 text-2xl font-semibold">Skills</h2>
+          <div className="space-y-4">
+            {Object.entries(skills).map(([group, items]) => (
+              <div key={group}>
+                <h3 className="mb-2 text-sm text-slate-400">{group}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {items.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded-full border border-slate-700 px-3 py-1 text-sm"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section>
+          <h2 className="mb-4 text-2xl font-semibold">Contact</h2>
+          <p className="text-slate-300">
+            Email:{" "}
+            <a
+              href="mailto:lutfyhadi2@gmail.com"
+              className="text-sky-400 hover:underline"
+            >
+              lutfyhadi2@gmail.com
+            </a>
+          </p>
+        </section>
+      </div>
+    </main>
   );
 }
