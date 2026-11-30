@@ -1,5 +1,8 @@
+import Image from "next/image";
+
 export default function Home() {
   const projects = [
+    
     {
       title: "KidSentinel: IoT-Based School Bullying Detection System",
       tag: "Final Year Project",
@@ -18,6 +21,24 @@ export default function Home() {
     "Data and BI": ["Power BI", "Tableau", "SQL", "Excel"],
     Development: ["Kotlin", "Firebase", "ESP32 / Arduino"],
   };
+
+    const experience = [
+    {
+      role: "Data Analyst Assistant",
+      org: "Perpustakaan Tun Seri Lanang (PTSL), Universiti Kebangsaan Malaysia",
+      period: "Aug – Sep 2026",
+      points: [
+        "Built Power BI dashboards analysing e-resource access and usage by resource, user category and faculty.",
+        "Combined and cleaned publication reports (over 42,000 records, 2023–2025) to show publication counts per faculty.",
+        "Grouped user categories into main groups with a detailed second layer, and reconciled raw-data totals against dashboard totals.",
+        "Revised dashboard pages based on staff feedback to make them clearer and easier to compare.",
+      ],
+      images: [
+        { src: "/ptsl-1.png", alt: "E-resource access dashboard" },
+        { src: "/ptsl-2.png", alt: "Publications by faculty dashboard" },
+      ],
+    },
+  ];
 
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
@@ -80,6 +101,39 @@ export default function Home() {
               </article>
             ))}
           </div>
+        </section>
+
+
+                {/* Experience */}
+        <section className="mb-16">
+          <h2 className="mb-6 text-2xl font-semibold">Experience</h2>
+          {experience.map((e) => (
+            <article
+              key={e.role}
+              className="rounded-xl border border-slate-800 bg-slate-900 p-6"
+            >
+              <span className="text-xs text-sky-400">{e.period}</span>
+              <h3 className="mt-1 text-lg font-semibold">{e.role}</h3>
+              <p className="text-sm text-slate-400">{e.org}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-300">
+                {e.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {e.images.map((img) => (
+                  <Image
+                    key={img.src}
+                    src={img.src}
+                    alt={img.alt}
+                    width={1200}
+                    height={700}
+                    className="h-auto w-full rounded-lg border border-slate-800"
+                  />
+                ))}
+              </div>
+            </article>
+          ))}
         </section>
 
         {/* Skills */}
