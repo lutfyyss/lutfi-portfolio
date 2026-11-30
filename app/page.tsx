@@ -43,37 +43,47 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
       <div className="mx-auto max-w-3xl px-6 py-16">
-        {/* Hero */}
-        <section className="mb-16">
-          <p className="text-sm text-sky-400">Portfolio</p>
-          <h1 className="mt-2 text-4xl font-bold">Lutfi</h1>
-          <p className="mt-4 text-slate-300 leading-relaxed">
-            Final-year Information Technology student at Universiti Kebangsaan
-            Malaysia (UKM), Faculty of Information Science and Technology
-            (FTSM). I'm interested in data science and turning raw data into
-            clear dashboards and insights. I work with Power BI, SQL, Excel and
-            Tableau, and I also build IoT and mobile applications.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="https://github.com/lutfyyss"
-              className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/lutfihadii/"
-              className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:border-sky-400"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="/resume.pdf"
-              className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:border-sky-400"
-            >
-              Resume
-            </a>
+             {/* Hero */}
+        <section className="mb-16 flex flex-col-reverse items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm text-sky-400">Portfolio</p>
+            <h1 className="mt-2 text-4xl font-bold">Lutfi</h1>
+            <p className="mt-4 text-slate-300 leading-relaxed">
+              Final-year Information Technology student at Universiti Kebangsaan
+              Malaysia (UKM), Faculty of Information Science and Technology
+              (FTSM). I'm interested in data science and turning raw data into
+              clear dashboards and insights. I work with Power BI, SQL, Excel
+              and Tableau, and I also build IoT and mobile applications.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="https://github.com/lutfyyss"
+                className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/lutfihadii/"
+                className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:border-sky-400"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="/resume.pdf"
+                className="rounded-lg border border-slate-700 px-4 py-2 text-sm hover:border-sky-400"
+              >
+                Resume
+              </a>
+            </div>
           </div>
+          <Image
+            src="/profile.jpeg"
+            alt="Lutfi"
+            width={192}
+            height={192}
+            priority
+            className="h-40 w-40 shrink-0 rounded-full border-2 border-slate-700 object-cover sm:h-48 sm:w-48"
+          />
         </section>
 
         {/* Projects */}
